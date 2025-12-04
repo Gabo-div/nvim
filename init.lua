@@ -7,3 +7,4 @@ dofile(vim.g.base46_cache .. "treesitter")
 require "options"
 require "configs.lazy"
 require "mappings"
+require "autocmds"

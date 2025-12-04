@@ -4,6 +4,18 @@ return {
     opts = {},
   },
   {
+    "mfussenegger/nvim-jdtls",
+  },
+  {
+    "rcarriga/nvim-dap-ui",
+    opts = {},
+    dependencies = {
+      "mfussenegger/nvim-dap",
+      "nvim-neotest/nvim-nio",
+      "rcarriga/cmp-dap",
+    },
+  },
+  {
     "neovim/nvim-lspconfig",
     config = function()
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
