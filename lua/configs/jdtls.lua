@@ -125,7 +125,7 @@ local function setup_jdtls()
     "-Declipse.product=org.eclipse.jdt.ls.core.product",
     "-Dlog.protocol=true",
     "-Dlog.level=ALL",
-    "-Xmx1g",
+    "-Xmx8g",
     "--add-modules=ALL-SYSTEM",
     "--add-opens",
     "java.base/java.util=ALL-UNNAMED",
@@ -234,6 +234,7 @@ local function setup_jdtls()
     -- Unfortunately I have not found an elegant way to ensure this works 100%
     require("jdtls.dap").setup_dap_main_class_configs()
     require("jdtls.setup").add_commands()
+
     vim.lsp.codelens.refresh()
 
     vim.api.nvim_create_autocmd("BufWritePost", {
@@ -246,6 +247,9 @@ local function setup_jdtls()
 
   local config = {
     cmd = cmd,
+    flags = {
+      debounce_text_changes = 80,
+    },
     root_dir = root_dir,
     settings = settings,
     capabilities = capabilities,
@@ -253,7 +257,7 @@ local function setup_jdtls()
     on_attach = on_attach,
   }
 
-  require("jdtls").start_or_attach(config)
+  jdtls.start_or_attach(config)
 end
 
 return {

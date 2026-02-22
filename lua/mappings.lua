@@ -76,3 +76,38 @@ end, { desc = "[H]arpoon [R]emove" })
 map("n", "<leader>hc", function()
   harpoon:list():clear()
 end, { desc = "[H]arpoon [C]lear" })
+
+-- dap
+local dap = require "dap"
+
+function string.starts(String, Start)
+  return string.sub(String, 1, string.len(Start)) == Start
+end
+
+map("n", "<leader>dc", function()
+  print(dap.status())
+  if string.starts(dap.status(), "Running") or string.starts(dap.status(), "Stopped at line") then
+    dap.continue()
+  end
+end, { desc = "[D]ebugger [C]ontinue" })
+map("n", "<leader>do", ':lua require"dap".step_over()<CR>', { desc = "[D]ebugger Step [O]ver" })
+map("n", "<leader>di", ':lua require"dap".step_into()<CR>', { desc = "[D]ebugger Step [I]nto" })
+map("n", "<leader>do", ':lua require"dap".step_out()<CR>', { desc = "[D]ebugger Step [O]ut" })
+map("n", "<leader>db", ':lua require"dap".toggle_breakpoint()<CR>', { desc = "[D]bugger Toggle [B]reakpoint" })
+map("n", "<leader>dd", function()
+  require("dapui").toggle()
+end, { desc = "[D]ebugger" })
+
+-- copilot
+map("i", "<C-g>", function()
+  require("copilot.suggestion").accept(modifier)
+end, { desc = "Accept Suggestion" })
+
+-- database
+map("n", "<leader>D", function()
+  require("dbee").toggle()
+end, { desc = "[D]atabase" })
+
+-- git
+map("n", "<leader>gb", ":Gitsigns blame_line<CR>", { desc = "[G]it [B]lame Line" })
+map("n", "<leader>gB", ":Gitsigns blame<CR>", { desc = "[G]it [B]lame" })

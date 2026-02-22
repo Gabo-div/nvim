@@ -4,16 +4,55 @@ return {
     opts = {},
   },
   {
-    "mfussenegger/nvim-jdtls",
-  },
-  {
     "rcarriga/nvim-dap-ui",
-    opts = {},
+    opts = {
+      layouts = {
+        {
+          elements = {
+            {
+              id = "scopes",
+              size = 0.25,
+            },
+            {
+              id = "breakpoints",
+              size = 0.25,
+            },
+            {
+              id = "stacks",
+              size = 0.25,
+            },
+            {
+              id = "watches",
+              size = 0.25,
+            },
+          },
+          position = "left",
+          size = 40,
+        },
+        {
+          elements = {
+            {
+              id = "repl",
+              size = 0.5,
+            },
+            {
+              id = "console",
+              size = 0.5,
+            },
+          },
+          position = "bottom",
+          size = 20,
+        },
+      },
+    },
     dependencies = {
       "mfussenegger/nvim-dap",
       "nvim-neotest/nvim-nio",
       "rcarriga/cmp-dap",
     },
+  },
+  {
+    "mfussenegger/nvim-jdtls",
   },
   {
     "neovim/nvim-lspconfig",
@@ -34,9 +73,10 @@ return {
         "lemminx",
         "lua_ls",
         "stylua",
-        "jdtls",
         "clangd",
         "gopls",
+        "sqls",
+        "intelephense",
       }
 
       vim.lsp.enable(servers)
@@ -67,10 +107,97 @@ return {
         }
       end
 
+      vim.lsp.config("lua_ls", {
+        settings = {
+          Lua = {
+            diagnostics = {
+              globals = { "vim" },
+            },
+          },
+        },
+      })
+
+      vim.lsp.config("intelephense", {
+        settings = {
+          intelephense = {
+            stubs = {
+              "bcmath",
+              "bz2",
+              "calendar",
+              "Core",
+              "curl",
+              "date",
+              "dom",
+              "ds",
+              "enchant",
+              "fileinfo",
+              "filter",
+              "gd",
+              "gettext",
+              "hash",
+              "iconv",
+              "imap",
+              "intl",
+              "json",
+              "ldap",
+              "libxml",
+              "mbstring",
+              "mcrypt",
+              "mysql",
+              "mysqli",
+              "password",
+              "pcntl",
+              "pcre",
+              "PDO",
+              "pdo_mysql",
+              "Phar",
+              "readline",
+              "recode",
+              "Reflection",
+              "session",
+              "SimpleXML",
+              "snmp",
+              "soap",
+              "sockets",
+              "standard",
+              "tidy",
+              "tokenizer",
+              "wddx",
+              "xml",
+              "xmlreader",
+              "xmlrpc",
+              "xmlwriter",
+              "xsl",
+              "zip",
+              "zlib",
+              "wordpress",
+              "woocommerce",
+              "acf-pro",
+            },
+            files = {
+              maxSize = 5000000,
+            },
+          },
+        },
+      })
+
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("LspDiagnostics", { clear = true }),
         callback = configure_diagnostics,
       })
+    end,
+  },
+  {
+    "windwp/nvim-ts-autotag",
+    lazy = false,
+    config = function()
+      require("nvim-ts-autotag").setup {
+        opts = {
+          enable_close = true, -- Auto close tags
+          enable_rename = true, -- Auto rename pairs of tags
+          enable_close_on_slash = false, -- Auto close on trailing </
+        },
+      }
     end,
   },
 }

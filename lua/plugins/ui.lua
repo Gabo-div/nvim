@@ -3,6 +3,7 @@ return {
   { "nvim-tree/nvim-web-devicons", lazy = true },
   {
     "nvchad/ui",
+    lazy = false,
     config = function()
       require "nvchad"
     end,

@@ -6,7 +6,6 @@ return {
   config = function()
     require("nvim-treesitter.configs").setup {
       indent = { enable = true },
-      autotag = { enable = true },
       auto_install = true,
     }
   end,
