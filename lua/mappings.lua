@@ -21,6 +21,7 @@ end, {
 
 -- general
 map("n", "<C-s>", "<cmd>w<cr><esc>", { desc = "Save" })
+map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 map("n", "<C-h>", "<C-w>h", { noremap = true, silent = true })
 map("n", "<C-j>", "<C-w>j", { noremap = true, silent = true })
 map("n", "<C-k>", "<C-w>k", { noremap = true, silent = true })
@@ -41,12 +42,16 @@ map("n", "<leader>ff", builtin.find_files, { desc = "[F]ind [F]iles" })
 map("n", "<leader>fg", builtin.live_grep, { desc = "[F]ind [G]rep" })
 map("n", "<leader>fb", builtin.buffers, { desc = "[F]ind [B]uffers" })
 map("n", "<leader>ft", "<CMD>Telescope themes<CR>", { desc = "[F]ind [T]hemes" })
+map("n", "<leader>gb", builtin.git_branches, { desc = "[G]it [B]ranches" })
+map("n", "<leader>fo", builtin.oldfiles, { desc = "[F]ind [O]ld Files" })
+map("n", "<leader>fd", builtin.diagnostics, { desc = "[F]ind [D]iagnostics" })
+map("n", "<leader>fr", builtin.lsp_references, { desc = "[F]ind [R]eferences" })
 
 -- lsp
 map("n", "gd", vim.lsp.buf.definition, { desc = "[G]o [D]efinition" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "[G]o [D]eclaration" })
 map("n", "gi", vim.lsp.buf.implementation, { desc = "[G]o [I]mplementation" })
-map("n", "gi", vim.lsp.buf.hover, { desc = "[G]o [I]nformation" })
+map("n", "<leader>gh", vim.lsp.buf.hover, { desc = "[G]o [H]over" })
 
 -- trouble
 local trouble = require "trouble"
@@ -77,36 +82,20 @@ map("n", "<leader>hc", function()
   harpoon:list():clear()
 end, { desc = "[H]arpoon [C]lear" })
 
--- dap
-local dap = require "dap"
-
-function string.starts(String, Start)
-  return string.sub(String, 1, string.len(Start)) == Start
-end
-
-map("n", "<leader>dc", function()
-  print(dap.status())
-  if string.starts(dap.status(), "Running") or string.starts(dap.status(), "Stopped at line") then
-    dap.continue()
-  end
-end, { desc = "[D]ebugger [C]ontinue" })
-map("n", "<leader>do", ':lua require"dap".step_over()<CR>', { desc = "[D]ebugger Step [O]ver" })
-map("n", "<leader>di", ':lua require"dap".step_into()<CR>', { desc = "[D]ebugger Step [I]nto" })
-map("n", "<leader>do", ':lua require"dap".step_out()<CR>', { desc = "[D]ebugger Step [O]ut" })
-map("n", "<leader>db", ':lua require"dap".toggle_breakpoint()<CR>', { desc = "[D]bugger Toggle [B]reakpoint" })
-map("n", "<leader>dd", function()
-  require("dapui").toggle()
-end, { desc = "[D]ebugger" })
-
 -- copilot
 map("i", "<C-g>", function()
-  require("copilot.suggestion").accept(modifier)
+  require("copilot.suggestion").accept()
 end, { desc = "Accept Suggestion" })
 
 -- database
 map("n", "<leader>D", function()
   require("dbee").toggle()
 end, { desc = "[D]atabase" })
+
+-- requests
+-- map("n", "<leader>R", function()
+--   require("responsum").toggle()
+-- end, { desc = "[R]equest" })
 
 -- git
 map("n", "<leader>gb", ":Gitsigns blame_line<CR>", { desc = "[G]it [B]lame Line" })

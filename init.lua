@@ -6,7 +6,7 @@ end
 
 require "options"
 require "configs.lazy"
-require "configs.signs"
+require "configs.lsp"
 require "autocmds"
 
 vim.schedule(function()

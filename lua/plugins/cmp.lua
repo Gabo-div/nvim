@@ -30,8 +30,6 @@ return {
           ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_next_item()
-            elseif has_words_before() then
-              cmp.complete()
             else
               fallback()
             end
@@ -54,20 +52,11 @@ return {
         }, {
           { name = "buffer" },
         }),
-        enabled = function()
-          return vim.api.nvim_buf_get_option(0, "buftype") ~= "prompt" or require("cmp_dap").is_dap_buffer()
-        end,
       }
 
       options = vim.tbl_deep_extend("force", options, require "nvchad.cmp")
 
       cmp.setup(options)
-
-      cmp.setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
-        sources = {
-          { name = "dap" },
-        },
-      })
 
       cmp.setup.cmdline({ "/", "?" }, {
         mapping = cmp.mapping.preset.cmdline(),
