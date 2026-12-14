@@ -3,13 +3,7 @@ return {
   dir = "~/code/projects/nvim-dbee",
   dependencies = {
     "MunifTanjim/nui.nvim",
-    {
-      "nvim-treesitter/nvim-treesitter",
-      branch = "main",
-      build = function()
-        require("nvim-treesitter").install { "sql" }
-      end,
-    },
+    "nvim-treesitter/nvim-treesitter",
   },
   build = function()
     require("dbee").install "go"

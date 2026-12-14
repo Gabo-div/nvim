@@ -4,51 +4,6 @@ vim.lsp.config("*", {
   capabilities = capabilities,
 })
 
-vim.lsp.config("ts7", {
-  capabilities = {
-    workspace = {
-      didChangeConfiguration = { dynamicRegistration = true },
-    },
-  },
-  cmd = function(dispatchers, config)
-    local cmd = "tsc"
-    if (config or {}).root_dir then
-      local pkg_json = vim.fs.joinpath(config.root_dir, "node_modules/typescript/package.json")
-      local ok, lines = pcall(vim.fn.readfile, pkg_json)
-      if ok and lines and #lines > 0 then
-        local decoded_ok, pkg = pcall(vim.json.decode, table.concat(lines, "\n"))
-        local major = decoded_ok and pkg.version and tonumber(pkg.version:match "^(%d+)")
-        if major and major >= 7 then
-          local local_cmd = vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsc")
-          if vim.fn.executable(local_cmd) == 1 then
-            cmd = local_cmd
-          end
-        end
-      end
-    end
-    return vim.lsp.rpc.start({ cmd, "--lsp", "--stdio" }, dispatchers)
-  end,
-  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
-  root_dir = function(bufnr, on_dir)
-    local root_markers = { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" }
-    root_markers = vim.fn.has "nvim-0.11.3" == 1 and { root_markers, { ".git" } }
-      or vim.list_extend(root_markers, { ".git" })
-    on_dir(vim.fs.root(bufnr, root_markers) or vim.fn.getcwd())
-  end,
-  settings = {
-    typescript = {
-      inlayHints = {
-        parameterNames = { enabled = "literals", suppressWhenArgumentMatchesName = true },
-        parameterTypes = { enabled = true },
-        variableTypes = { enabled = true },
-        propertyDeclarationTypes = { enabled = true },
-        functionLikeReturnTypes = { enabled = true },
-        enumMemberValues = { enabled = true },
-      },
-    },
-  },
-})
-
 local mason_bin_dir = vim.fs.joinpath(vim.fn.stdpath "data", "mason", "bin")
 
 local function bun_cmd(bin)
@@ -75,6 +30,14 @@ vim.lsp.config("intelephense", {
   cmd = { "bun", vim.fs.joinpath(mason_bin_dir, "intelephense"), "--stdio" },
 })
 
+vim.lsp.config("basedpyright", {
+  settings = {
+    basedpyright = {
+      analysis = { typeCheckingMode = "standard" },
+    },
+  },
+})
+
 vim.lsp.config("sqls", {
   settings = require("configs.sqls").settings(),
 })
@@ -84,7 +47,7 @@ local servers = {
   "cssls",
   "tailwindcss",
   "jsonls",
-  "ts7",
+  "tsc",
   "eslint",
   "lemminx",
   "lua_ls",
@@ -92,6 +55,8 @@ local servers = {
   "gopls",
   "intelephense",
   "sqls",
+  "basedpyright",
+  "ruff",
 }
 
 vim.lsp.enable(servers)
